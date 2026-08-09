@@ -1,0 +1,100 @@
+name: Trial support request
+description: Report a reproducible installation, startup, UI, or local-model connectivity problem.
+title: "[Trial support]: "
+labels:
+  - support
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data only. Do not submit credentials, tokens, production records, databases, proprietary prompts, or confidential evidence. Security-sensitive reports belong in a private security advisory.
+
+  - type: input
+    id: version
+    attributes:
+      label: Trial version
+      description: The version shown in release/manifest.json.
+      placeholder: 1.3.2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: host_os
+    attributes:
+      label: Host operating system
+      options:
+        - Windows 11 x86-64
+        - Windows 10 x86-64
+        - Linux x86-64
+        - Unsupported or other platform
+    validations:
+      required: true
+
+  - type: input
+    id: docker
+    attributes:
+      label: Docker version
+      description: Paste the redacted output of docker version --format '{{.Client.Version}} / {{.Server.Version}}'.
+      placeholder: 27.x / 27.x
+    validations:
+      required: true
+
+  - type: dropdown
+    id: launcher
+    attributes:
+      label: Launcher
+      options:
+        - run-windows.bat
+        - run-windows.ps1
+        - run-linux.sh
+        - Manual Docker command
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ai_mode
+    attributes:
+      label: AI mode
+      options:
+        - Rules-only mode
+        - Host Ollama
+        - Explicit Ollama-compatible endpoint
+        - Unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the exact visible error and the last successful launcher message.
+      placeholder: Describe one reproducible problem using synthetic data.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Verified the release archive
+        2. Started Docker
+        3. Ran the launcher
+        4. Observed ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted diagnostics
+      description: Optional last 80 log lines. Remove all confidential or identifying content first.
+      render: shell
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data safety confirmation
+      options:
+        - label: I confirmed this report contains no secrets, personal data, customer records, confidential evidence, production database content, or proprietary prompts.
+          required: true
