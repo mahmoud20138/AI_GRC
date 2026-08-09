@@ -1,0 +1,41 @@
+# GitHub Release binaries stay out of repository history.
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.iso
+
+# Secrets and machine-local configuration.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+secrets*
+
+# Runtime data and local AI models.
+*.db
+*.sqlite
+*.sqlite3
+data/
+uploads/
+models/
+ollama/
+
+# Generated and editor state.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+diagnostics/
