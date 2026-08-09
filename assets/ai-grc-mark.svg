@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180" role="img" aria-labelledby="title description">
+  <title id="title">AI GRC Enterprise Trial</title>
+  <desc id="description">A shield-shaped AI GRC mark with enterprise trial wordmark.</desc>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d9488"/>
+      <stop offset="1" stop-color="#155e75"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="180" rx="24" fill="#071820"/>
+  <path d="M48 38 112 18l64 20v46c0 39-26 64-64 80-38-16-64-41-64-80Z" fill="url(#shield)"/>
+  <path d="M77 91h20l15-32 15 32h20M86 112h52" fill="none" stroke="#e8fffb" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="206" y="83" fill="#f5fbfa" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" letter-spacing="1">AI GRC</text>
+  <text x="208" y="126" fill="#87d8cd" font-family="Verdana, sans-serif" font-size="20" font-weight="600" letter-spacing="5">ENTERPRISE TRIAL</text>
+</svg>
