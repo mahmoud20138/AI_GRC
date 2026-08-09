@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "product": "AI GRC Enterprise Trial",
+  "version": "1.3.2",
+  "published": "2026-08-09",
+  "asset": "grc-simple-trial-1.3.2.tar.gz",
+  "sizeBytes": 74850147,
+  "sha256": "746574F6CB90057020EE844109687FB6BA915B9FEBEFE44C56CF0961C619915C",
+  "ociImageDigest": "sha256:729cc3b12e2f934ad2ca922ff0c48d1b0289f21c34752a25ad77c304860c61a0",
+  "platforms": [
+    "linux/amd64"
+  ],
+  "sourceDistribution": false
+}
