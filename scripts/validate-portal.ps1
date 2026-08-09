@@ -20,6 +20,8 @@ if ($tracked.Count -eq 0) {
     throw 'No tracked files found. Stage the portal files before validation.'
 }
 
+$approvedArchivePath = 'grc-simple-trial-1.3.2.tar.gz'
+
 $forbiddenExtensions = @(
     '.py', '.pyc', '.pyo', '.js', '.jsx', '.ts', '.tsx', '.java', '.class',
     '.cs', '.dll', '.go', '.rs', '.rb', '.php', '.db', '.sqlite', '.sqlite3',
@@ -41,7 +43,7 @@ foreach ($relativePath in $tracked) {
         $extension = $leaf.ToLowerInvariant()
     }
 
-    if ($forbiddenExtensions -contains $extension) {
+    if (($forbiddenExtensions -contains $extension) -and $normalized -ne $approvedArchivePath) {
         Add-Violation "Forbidden file type: $normalized"
     }
     if ($normalized -match '(^|/)(?:\.git|\.env(?:\.|$)|data|uploads|models|ollama|__pycache__)(/|$)') {
@@ -57,7 +59,7 @@ foreach ($relativePath in $tracked) {
         continue
     }
     $file = Get-Item -LiteralPath $fullPath
-    if ($file.Length -gt 5MB) {
+    if ($file.Length -gt 5MB -and $normalized -ne $approvedArchivePath) {
         Add-Violation "Tracked file exceeds 5 MB; release binaries belong in GitHub Releases: $normalized"
     }
 
@@ -97,8 +99,21 @@ if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) {
         if ([long]$manifest.sizeBytes -le 0) {
             Add-Violation 'release/manifest.json sizeBytes must be positive.'
         }
-        if ($tracked -contains [string]$manifest.asset) {
-            Add-Violation 'The compiled archive must be a GitHub Release asset, not a tracked Git file.'
+        if ([string]$manifest.asset -ne $approvedArchivePath) {
+            Add-Violation "release/manifest.json asset must be $approvedArchivePath."
+        }
+        if (-not ($tracked -contains [string]$manifest.asset)) {
+            Add-Violation 'The approved compiled archive must be tracked so clone and pull include the complete trial.'
+        } else {
+            $archivePath = Join-Path $root ([string]$manifest.asset)
+            $archive = Get-Item -LiteralPath $archivePath
+            $archiveHash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToUpperInvariant()
+            if ($archive.Length -ne [long]$manifest.sizeBytes) {
+                Add-Violation 'The tracked archive byte size does not match release/manifest.json.'
+            }
+            if ($archiveHash -ne ([string]$manifest.sha256).ToUpperInvariant()) {
+                Add-Violation 'The tracked archive SHA-256 does not match release/manifest.json.'
+            }
         }
         if (-not (Test-Path -LiteralPath $sumsPath -PathType Leaf)) {
             Add-Violation 'Missing release/SHA256SUMS.'

@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mahmoud20138/AI_GRC/releases/tag/v1.3.2"><img alt="Release 1.3.2" src="https://img.shields.io/badge/release-v1.3.2-0d9488"></a>
+  <a href="https://github.com/mahmoud20138/AI-GRC-Enterprise-Trial/releases/tag/v1.3.2"><img alt="Release 1.3.2" src="https://img.shields.io/badge/release-v1.3.2-0d9488"></a>
   <img alt="Platform linux amd64" src="https://img.shields.io/badge/container-linux%2Famd64-155e75">
   <img alt="Source-free distribution" src="https://img.shields.io/badge/distribution-source--free-172a32">
   <img alt="Local-first" src="https://img.shields.io/badge/runtime-local--first-0f766e">
@@ -44,22 +44,29 @@ This build is not an ARM64 image. Apple Silicon, Windows on ARM, and Linux ARM s
 
 ## Quick start
 
+The verified trial archive is tracked directly in this repository. A normal clone, pull, or **Code > Download ZIP** includes the application archive and every launcher; no separate release download is required.
+
 ### Windows
 
-1. Download `grc-simple-trial-1.3.2.tar.gz` from the [v1.3.2 release](https://github.com/mahmoud20138/AI_GRC/releases/tag/v1.3.2).
-2. Download this repository as a ZIP and extract it, or clone it.
-3. Put the trial archive beside `run-windows.bat`.
-4. Start Docker Desktop and wait until Docker reports it is running.
-5. Double-click `run-windows.bat`.
+1. Open [AI-GRC-Enterprise-Trial](https://github.com/mahmoud20138/AI-GRC-Enterprise-Trial).
+2. Select **Code > Download ZIP**, then extract the ZIP to a normal local folder. Alternatively, clone the repository with Git.
+3. Confirm `grc-simple-trial-1.3.2.tar.gz`, `run-windows.bat`, and `verify-release.ps1` are in the extracted root folder.
+4. Start Docker Desktop and wait until `docker info` succeeds.
+5. Right-click the extracted folder and choose **Open in Terminal**.
+6. Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\verify-release.ps1` and confirm it prints `PASS`.
+7. Double-click `run-windows.bat` and keep the launcher window open.
+8. Wait for the launcher to print the final loopback URL and open the browser UI.
 
 The launcher keeps its window open, reports actionable failures, waits for application health, and opens `http://localhost:8000` only after the UI is ready. If port 8000 is occupied, it selects the next available port and prints the final URL.
 
 ### Linux
 
 ```bash
+git clone https://github.com/mahmoud20138/AI-GRC-Enterprise-Trial.git
+cd AI-GRC-Enterprise-Trial
 chmod +x run-linux.sh verify-release.sh
-./verify-release.sh ./grc-simple-trial-1.3.2.tar.gz
-./run-linux.sh ./grc-simple-trial-1.3.2.tar.gz
+./verify-release.sh
+./run-linux.sh
 ```
 
 The UI is available on the loopback interface printed by the launcher.
@@ -143,6 +150,6 @@ Removing the container does not remove the named data volume. Removing `grc_data
 
 ## Distribution statement
 
-This public repository intentionally contains launch and verification scripts, customer documentation, and release metadata only. The application source, private development history, customer data, local models, and internal engineering materials are not distributed here.
+This public repository intentionally contains the compiled source-free trial archive, launch and verification scripts, customer documentation, and release metadata only. The application source, private development history, customer data, local models, and internal engineering materials are not distributed here.
 
 Copyright (c) 2026 Mahmoud Ali. All rights reserved.

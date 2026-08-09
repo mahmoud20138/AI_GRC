@@ -1,5 +1,20 @@
 # Installation and Troubleshooting
 
+## 0. Get the complete trial folder
+
+The source-free image archive is stored directly in this repository. Choose either method:
+
+**Browser method:** Open [AI-GRC-Enterprise-Trial](https://github.com/mahmoud20138/AI-GRC-Enterprise-Trial), select **Code > Download ZIP**, and extract the ZIP to a writable local folder.
+
+**Git method:**
+
+```text
+git clone https://github.com/mahmoud20138/AI-GRC-Enterprise-Trial.git
+cd AI-GRC-Enterprise-Trial
+```
+
+Future updates require only `git pull` when the folder was cloned. The archive, launchers, verification scripts, and documentation arrive together.
+
 ## 1. Preflight
 
 Confirm all items before installation:
