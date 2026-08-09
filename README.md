@@ -153,3 +153,57 @@ Removing the container does not remove the named data volume. Removing `grc_data
 This public repository intentionally contains the compiled source-free trial archive, launch and verification scripts, customer documentation, and release metadata only. The application source, private development history, customer data, local models, and internal engineering materials are not distributed here.
 
 Copyright (c) 2026 Mahmoud Ali. All rights reserved.
+<!-- product-proof:start -->
+## Public proprietary evaluation build
+
+AI GRC Enterprise Trial is a **publicly available proprietary evaluation build** for controlled proof-of-concept review. The repository is public so evaluators can obtain the packaged trial, documentation, launchers, and integrity metadata; the application source code is intentionally excluded.
+
+## What this POC demonstrates
+
+- Framework and control management
+- GRC assessment workflows
+- Evidence organization and review
+- Risk and compliance record management
+- Optional AI-assisted analysis using an evaluator-approved, locally controlled Ollama-compatible model
+- Rules-only operation when no approved AI model is available
+- Traceable outputs that remain subject to human review and approval
+
+## Product tour
+
+These are captures of the working evaluation application, not mockups.
+
+### Governance and risk dashboard
+
+![Governance, risk, and compliance dashboard](assets/screenshots/grc-dashboard.png)
+
+Consolidated governance ownership, residual-risk indicators, compliance evidence status, and decisions requiring attention.
+
+### Framework and control scoping
+
+![Framework library and control scoping workflow](assets/screenshots/framework-controls.png)
+
+Select a reference framework, review its controls, and define the control scope for an assessment.
+
+### Evidence organization and review
+
+![Evidence upload and organization workflow](assets/screenshots/evidence-workflow.png)
+
+Organize supported evidence files and retain their relationship to the assessment workflow for reviewer inspection.
+
+### Generated analysis and traceable findings
+
+![Traceable generated assessment findings](assets/screenshots/assessment-findings.png)
+
+Review generated findings against the matched requirement, source file, match rationale, and supporting quote. The captured walkthrough uses rules-only mode, so it does not require or imply a running model. Evaluators can separately configure an approved local Ollama-compatible model for AI-assisted comparison.
+
+## Evaluation and security posture
+
+This project uses **security-conscious local evaluation packaging**. Local-only behavior depends on the evaluator's selected provider, network controls, Docker configuration, and model runtime. Rules-only mode makes no model calls; an external provider configuration may transmit data outside the evaluator's environment.
+
+The evaluation build is not represented as production-hardened, bank-ready, or suitable for production deployment without the customer's own architecture, security, privacy, and compliance review.
+
+## Proprietary evaluation license
+
+This is not an open-source distribution. The proprietary evaluation license grants limited evaluation rights and restricts production use, redistribution, commercial hosting, and reverse engineering. Review [LICENSE](LICENSE) before installing or sharing the trial package.
+
+<!-- product-proof:end -->
