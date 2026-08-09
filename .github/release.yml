@@ -1,0 +1,27 @@
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+      - dependencies
+  categories:
+    - title: Customer experience
+      labels:
+        - feature
+        - enhancement
+    - title: Security and privacy
+      labels:
+        - security
+        - privacy
+    - title: Compatibility
+      labels:
+        - compatibility
+        - docker
+    - title: Documentation
+      labels:
+        - documentation
+    - title: Maintenance
+      labels:
+        - maintenance
+    - title: Other changes
+      labels:
+        - "*"
